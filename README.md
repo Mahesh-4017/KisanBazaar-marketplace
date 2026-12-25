@@ -17,6 +17,13 @@
 
 <br />
 
+<!-- Live Demo Badge -->
+<p>
+  <a href="https://kisanbazaar-marketplace-kguq.netlify.app/" target="_blank">
+    <img src="https://img.shields.io/badge/LIVE_DEMO-kisanbazaar--marketplace--kguq.netlify.app-1F5C3A?style=for-the-badge&logo=netlify&logoColor=56B87F" alt="Live Demo on Netlify" />
+  </a>
+</p>
+
 <!-- Tech Stack Badges -->
 <p>
   <img src="https://img.shields.io/badge/Next.js-16.2-151C17?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js 16" />
@@ -29,12 +36,13 @@
 </p>
 
 <p>
-  <a href="#-features">Features</a> •
-  <a href="#-architecture-diagrams">Architecture</a> •
-  <a href="#-visual-showcase">Showcase</a> •
-  <a href="#-project-structure">Structure</a> •
-  <a href="#-local-setup">Setup</a> •
-  <a href="#-admin--security">Admin & Security</a>
+  <a href="https://kisanbazaar-marketplace-kguq.netlify.app/"><strong>Live Site</strong></a> •
+  <a href="#features">Features</a> •
+  <a href="#architecture-diagrams">Architecture</a> •
+  <a href="#visual-showcase">Showcase</a> •
+  <a href="#project-structure">Structure</a> •
+  <a href="#local-setup">Setup</a> •
+  <a href="#admin--security">Admin & Security</a>
 </p>
 
 </div>
@@ -269,7 +277,7 @@ ADMIN_UID=your_admin_firebase_uid
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) locally, or visit the live deployment at [https://kisanbazaar-marketplace-kguq.netlify.app/](https://kisanbazaar-marketplace-kguq.netlify.app/).
 
 ---
 
