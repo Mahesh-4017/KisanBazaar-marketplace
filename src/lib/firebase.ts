@@ -1,7 +1,7 @@
-import { initializeApp, getApps } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
-import { getStorage } from 'firebase/storage';
+import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
+import { getAuth, type Auth } from 'firebase/auth';
+import { getFirestore, type Firestore } from 'firebase/firestore';
+import { getStorage, type FirebaseStorage } from 'firebase/storage';
 import { getAnalytics, isSupported } from 'firebase/analytics';
 
 const firebaseConfig = {
@@ -14,18 +14,30 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
-// Prevent re-initializing on Next.js hot-reload
-const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
+export const isFirebaseConfigured = Boolean(
+  firebaseConfig.apiKey && firebaseConfig.projectId
+);
 
-const auth = getAuth(app);
-const db = getFirestore(app);
-const storage = getStorage(app);
+// Prevent re-initializing on hot-reload and avoid crashing SSR prerender
+// (e.g. /_not-found) when env vars are not injected at build time.
+let app: FirebaseApp | null = null;
+let auth: Auth = null as unknown as Auth;
+let db: Firestore = null as unknown as Firestore;
+let storage: FirebaseStorage = null as unknown as FirebaseStorage;
+
+if (isFirebaseConfigured) {
+  app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
+  auth = getAuth(app);
+  db = getFirestore(app);
+  storage = getStorage(app);
+}
 
 // Safely initialize Analytics only in browser environments where supported
 let analyticsPromise: Promise<ReturnType<typeof getAnalytics> | null> | null = null;
-if (typeof window !== 'undefined') {
+if (typeof window !== 'undefined' && app) {
+  const analyticsApp = app;
   analyticsPromise = isSupported()
-    .then((yes) => (yes ? getAnalytics(app) : null))
+    .then((yes) => (yes ? getAnalytics(analyticsApp) : null))
     .catch(() => null);
 }
 
