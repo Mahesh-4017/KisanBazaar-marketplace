@@ -25,6 +25,9 @@
 }
 
 :root {
+  --font-hindi: "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-punjabi: "Noto Sans Gurmukhi", system-ui, sans-serif;
+
   /* Requested Palette */
   --kb-paper: #f7f5ef;
   --kb-surface: #ffffff;
