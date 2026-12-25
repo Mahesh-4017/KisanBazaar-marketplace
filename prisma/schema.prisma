@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  phone         String?   @unique
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  state         String?
+  role          Role      @default(BUYER)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  listings      Listing[]
+  messagesSent  Message[] @relation("SentMessages")
+  messagesRcvd  Message[] @relation("ReceivedMessages")
+}
+
+enum Role {
+  BUYER
+  SELLER
+  ADMIN
+}
+
+model Listing {
+  id          String   @id @default(cuid())
+  title       String
+  titleHindi  String?
+  description String
+  price       Int
+  year        Int
+  hoursUsed   Int?
+  condition   String
+  location    String
+  state       String
+  brand       String
+  category    String
+  images      String[]
+  status      ListingStatus @default(ACTIVE)
+  
+  sellerId    String
+  seller      User     @relation(fields: [sellerId], references: [id])
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum ListingStatus {
+  PENDING
+  ACTIVE
+  SOLD
+  REJECTED
+}
+
+model Message {
+  id          String   @id @default(cuid())
+  content     String
+  read        Boolean  @default(false)
+  
+  senderId    String
+  sender      User     @relation("SentMessages", fields: [senderId], references: [id])
+  
+  receiverId  String
+  receiver    User     @relation("ReceivedMessages", fields: [receiverId], references: [id])
+  
+  listingId   String? // Optional: tied to a specific listing
+  
+  createdAt   DateTime @default(now())
+}
